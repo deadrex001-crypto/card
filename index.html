@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neha Parween WITH Ashfaque Akhtar Rahmani — Nikah Invitation</title>
+  <meta name="description" content="Wedding Invitation of Neha Parween WITH Ashfaque Akhtar Rahmani · 23 December 2026 · United Gold Palace, Park Circus, Kolkata" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #dce8d6 0%, #c6d8c0 100%);
+      color: #223529;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+    }
+    .font-display { font-family: "Georgia", "Palatino Linotype", "Book Antiqua", serif; }
+    .font-arabic { font-family: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Traditional Arabic", "Amiri", "Geeza Pro", "Times New Roman", serif; }
+
+    .topbar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(154, 96, 88, 0.35);
+      backdrop-filter: blur(6px);
+      font-size: 12px;
+    }
+    .btn-group { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 70, 78, 0.45);
+      background: rgba(255, 255, 255, 0.8);
+      color: #5c2b31;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-primary { background: #8f464e; color: #fff; border-color: #8f464e; }
+
+    .stage {
+      perspective: 1600px;
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      min-height: 710px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(154, 96, 88, 0.45);
+      box-shadow: 0 24px 60px rgba(34, 53, 41, 0.22);
+      background: linear-gradient(155deg, #f1f6ee 0%, #dfead9 52%, #cedec7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas#petalCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+    .frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.4;
+      z-index: 1;
+    }
+    .sprig {
+      position: absolute;
+      top: 18px;
+      width: 92px;
+      height: 92px;
+      pointer-events: none;
+      opacity: 0.78;
+      z-index: 1;
+    }
+    .sprig.left { left: 18px; }
+    .sprig.right { right: 18px; transform: scaleX(-1); }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 540px;
+      padding: 50px 24px;
+      text-align: center;
+    }
+    .arabic-bismillah { font-size: clamp(20px, 4.6vw, 26px); font-weight: 600; color: #7e3b42; margin: 0 0 4px; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.76; margin: 0; }
+    .lead-italic { font-size: 17px; font-style: italic; color: #6d393f; margin: 6px 0 14px; }
+    .couple-name {
+      font-size: clamp(29px, 6.2vw, 45px);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.18;
+      background: linear-gradient(110deg, #7d363e 12%, #b76067 36%, #8f434a 52%, #d48982 70%, #7d363e 90%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerRose 5.5s linear infinite;
+    }
+    .with-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0; }
+    .with-line { height: 1px; width: 54px; background: linear-gradient(90deg, transparent, #9d5a60); }
+    .with-line.right { background: linear-gradient(270deg, transparent, #9d5a60); }
+    .with-pill {
+      font-size: 12px;
+      font-style: italic;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(157, 90, 96, 0.45);
+      background: rgba(255, 255, 255, 0.55);
+      color: #7d3b42;
+    }
+    .panel {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(157, 90, 96, 0.35);
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(4px);
+    }
+    .date-text { font-size: 21px; font-weight: 600; color: #203528; margin: 6px 0 4px; }
+    .time-text { font-size: 15px; font-weight: 500; color: #7d3b42; margin: 0; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+    .cd-box {
+      border-radius: 14px;
+      border: 1px solid rgba(157, 90, 96, 0.3);
+      background: rgba(255, 255, 255, 0.52);
+      padding: 10px 4px;
+    }
+    .cd-val { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cd-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+    .action-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .map-btn { background: #8f464e; color: #fff; border: none; }
+    .ics-btn { background: transparent; color: #6d3339; border: 1px solid rgba(143, 70, 78, 0.55); }
+    .dua-arabic { font-size: 17px; color: #6d393f; margin: 18px 0 4px; }
+    .closing { font-size: 12px; font-style: italic; opacity: 0.8; margin: 0; }
+
+    .reveal { opacity: 0; }
+    .stage.opened .reveal { animation: riseFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .d1 { animation-delay: 0.32s; }
+    .d2 { animation-delay: 0.50s; }
+    .d3 { animation-delay: 0.68s; }
+    .d4 { animation-delay: 0.86s; }
+    .d5 { animation-delay: 1.04s; }
+    .d6 { animation-delay: 1.22s; }
+    .d7 { animation-delay: 1.40s; }
+
+    /* 3-Sided Closed Card Flaps (Top, Left, Right) */
+    .flap {
+      position: absolute;
+      z-index: 20;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      transition: transform 1.25s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.85s ease 0.35s;
+    }
+    .flap.left {
+      top: 0; bottom: 0; left: 0; width: 50%;
+      transform-origin: left center;
+      background: linear-gradient(145deg, #d7e4d2 0%, #c4d7be 65%, #b8ceb2 100%);
+      border-right: 1px solid rgba(157, 90, 96, 0.45);
+      box-shadow: inset -12px 0 30px rgba(34, 53, 41, 0.08);
+    }
+    .flap.right {
+      top: 0; bottom: 0; right: 0; width: 50%;
+      transform-origin: right center;
+      background: linear-gradient(215deg, #d7e4d2 0%, #c4d7be 65%, #b8ceb2 100%);
+      border-left: 1px solid rgba(157, 90, 96, 0.45);
+      box-shadow: inset 12px 0 30px rgba(34, 53, 41, 0.08);
+    }
+    .flap.top {
+      top: 0; left: 0; right: 0; height: 53%;
+      transform-origin: top center;
+      clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+      background: linear-gradient(180deg, #e7efe2 0%, #cfe0c8 72%, #c0d4b9 100%);
+      filter: drop-shadow(0 12px 22px rgba(34, 53, 41, 0.16));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 32px 20px 0;
+      text-align: center;
+    }
+    .flap-inner { position: absolute; inset: 16px; border: 1px dashed rgba(157, 90, 96, 0.45); pointer-events: none; }
+    .flap.left .flap-inner { border-radius: 18px 0 0 18px; }
+    .flap.right .flap-inner { border-radius: 0 18px 18px 0; }
+    .stage.opened .flap.left { transform: rotateY(-122deg); opacity: 0; pointer-events: none; }
+    .stage.opened .flap.right { transform: rotateY(122deg); opacity: 0; pointer-events: none; }
+    .stage.opened .flap.top { transform: rotateX(122deg); opacity: 0; pointer-events: none; }
+
+    /* Central Urdu Stamp (Thappa) */
+    .seal-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .stage.opened .seal-overlay { transform: scale(1.16); opacity: 0; pointer-events: none; }
+    .seal-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-top: 28px; }
+    .pulse-ring {
+      position: absolute;
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      border: 2px solid rgba(145, 55, 65, 0.55);
+      animation: pulseSeal 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    }
+    .seal-btn {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      border: 4px solid #f3d7cf;
+      background: radial-gradient(circle at 32% 28%, #b94f5b 0%, #8b2e3a 58%, #5e1a23 100%);
+      color: #fffbeb;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(105, 30, 40, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      transition: transform 0.2s ease;
+    }
+    .seal-btn:hover { transform: scale(1.05); }
+    .seal-ring-inner {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 243, 224, 0.5);
+      pointer-events: none;
+    }
+    .seal-hint {
+      margin-top: 16px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(252, 250, 245, 0.88);
+      color: #5e2930;
+      border: 1px solid rgba(157, 90, 96, 0.35);
+    }
+
+    @keyframes shimmerRose { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+    @keyframes pulseSeal { 0% { transform: scale(0.95); opacity: 0.72; } 70%, 100% { transform: scale(1.22); opacity: 0; } }
+    @keyframes riseFade { 0% { opacity: 0; transform: translateY(16px) scale(0.985); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span style="font-weight:600;">Gulab &amp; Pistachio Nikah · Neha WITH Ashfaque</span>
+    <div class="btn-group">
+      <button class="btn" id="musicToggle">Music: Auto</button>
+      <button class="btn btn-primary" id="replayBtn">Replay Closed Card</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="petalCanvas"></canvas>
+
+    <svg class="frame-svg" preserveAspectRatio="none" viewBox="0 0 800 940">
+      <defs>
+        <linearGradient id="roseGoldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c38f69" />
+          <stop offset="50%" stop-color="#9e5a60" />
+          <stop offset="100%" stop-color="#c38f69" />
+        </linearGradient>
+      </defs>
+      <rect x="22" y="22" width="756" height="896" rx="26" fill="none" stroke="url(#roseGoldLine)" stroke-width="2" />
+      <rect x="34" y="34" width="732" height="872" rx="20" fill="none" stroke="url(#roseGoldLine)" stroke-width="1" stroke-dasharray="6 5" />
+      <path d="M 115 170 C 115 88, 290 74, 400 42 C 510 74, 685 88, 685 170" fill="none" stroke="url(#roseGoldLine)" stroke-width="2" />
+      <path d="M 142 176 C 142 108, 295 96, 400 66 C 505 96, 658 108, 658 176" fill="none" stroke="url(#roseGoldLine)" stroke-width="1" />
+      <path d="M 160 805 Q 400 880 640 805" fill="none" stroke="url(#roseGoldLine)" stroke-width="1.4" />
+    </svg>
+
+    <svg class="sprig left" viewBox="0 0 120 120">
+      <path d="M12,92 C24,58 46,32 88,16" fill="none" stroke="#5c7c64" stroke-width="1.8" />
+      <ellipse cx="42" cy="48" rx="11" ry="5" transform="rotate(-35 42 48)" fill="#7d9d84" opacity="0.7" />
+      <ellipse cx="62" cy="34" rx="10" ry="4.5" transform="rotate(-20 62 34)" fill="#7d9d84" opacity="0.7" />
+      <circle cx="26" cy="64" r="9" fill="#b93242" opacity="0.85" />
+      <circle cx="24" cy="62" r="5" fill="#d95968" opacity="0.8" />
+      <circle cx="48" cy="24" r="7.5" fill="#fcfaf5" stroke="#d5c6b8" stroke-width="1" />
+    </svg>
+    <svg class="sprig right" viewBox="0 0 120 120">
+      <path d="M12,92 C24,58 46,32 88,16" fill="none" stroke="#5c7c64" stroke-width="1.8" />
+      <ellipse cx="42" cy="48" rx="11" ry="5" transform="rotate(-35 42 48)" fill="#7d9d84" opacity="0.7" />
+      <ellipse cx="62" cy="34" rx="10" ry="4.5" transform="rotate(-20 62 34)" fill="#7d9d84" opacity="0.7" />
+      <circle cx="26" cy="64" r="9" fill="#b93242" opacity="0.85" />
+      <circle cx="24" cy="62" r="5" fill="#d95968" opacity="0.8" />
+      <circle cx="48" cy="24" r="7.5" fill="#fcfaf5" stroke="#d5c6b8" stroke-width="1" />
+    </svg>
+
+    <div class="content">
+      <div class="reveal d1">
+        <p dir="rtl" lang="ar" class="font-arabic arabic-bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+        <p class="eyebrow">In the Name of Allah, the Most Gracious, the Most Merciful</p>
+      </div>
+
+      <div class="reveal d2" style="margin-top:14px;">
+        <p class="eyebrow">Together With Our Families, You Are Cordially Invited To The</p>
+        <p class="font-display lead-italic">Nikah &amp; Wedding Ceremony of</p>
+      </div>
+
+      <div class="reveal d3">
+        <h1 class="font-display couple-name">Neha Parween</h1>
+        <div class="with-row">
+          <span class="with-line"></span>
+          <span class="font-display with-pill">WITH</span>
+          <span class="with-line right"></span>
+        </div>
+        <h1 class="font-display couple-name">Ashfaque Akhtar Rahmani</h1>
+      </div>
+
+      <div class="reveal d4 panel">
+        <p class="eyebrow">Save The Evening</p>
+        <p class="font-display date-text">Wednesday, 23 December 2026</p>
+        <p class="time-text">8:00 PM Onwards</p>
+      </div>
+
+      <div class="reveal d5 countdown">
+        <div class="cd-box"><div class="font-display cd-val" id="cdDays">--</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="font-display cd-val" id="cdHours">--</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="font-display cd-val" id="cdMins">--</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-box"><div class="font-display cd-val" id="cdSecs">--</div><div class="cd-lbl">Secs</div></div>
+      </div>
+
+      <div class="reveal d6 panel">
+        <p class="eyebrow">Venue &amp; Location</p>
+        <p class="font-display date-text" style="margin-bottom:2px;">United Gold Palace</p>
+        <p class="time-text" style="color:#223529; opacity:0.85;">Park Circus, Kolkata</p>
+        <div class="actions">
+          <a class="action-btn map-btn" href="https://share.google/0ZbuBRHJ65s3fXLWR" target="_blank" rel="noopener noreferrer">
+            View Google Maps
+          </a>
+          <button class="action-btn ics-btn" id="calendarBtn">Save Date (.ics)</button>
+        </div>
+      </div>
+
+      <div class="reveal d7">
+        <p dir="rtl" lang="ar" class="font-arabic dua-arabic">
+          بَارَكَ اللّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+        </p>
+        <p class="font-display closing">
+          Your gracious presence and dua will make our celebration truly blessed.
+        </p>
+      </div>
+    </div>
+
+    <div class="flap left"><div class="flap-inner"></div></div>
+    <div class="flap right"><div class="flap-inner"></div></div>
+    <div class="flap top">
+      <div style="max-width:320px;">
+        <p dir="rtl" lang="ar" class="font-arabic" style="font-size:26px; font-weight:700; color:#7e363e; margin:0 0 6px;">
+          بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+        </p>
+        <p class="eyebrow" style="color:#2b4635; margin-bottom:6px;">Nikah Invitation</p>
+        <p class="font-display" style="font-size:17px; font-weight:600; color:#223529; margin:0;">
+          Neha Parween <span style="font-style:italic; font-weight:400; color:#7e363e;">WITH</span> Ashfaque Akhtar Rahmani
+        </p>
+      </div>
+    </div>
+
+    <div class="seal-overlay" id="coverOverlay">
+      <div class="seal-wrap">
+        <span class="pulse-ring"></span>
+        <button class="seal-btn" id="openCardBtn">
+          <span class="seal-ring-inner"></span>
+          <span dir="rtl" lang="ur" class="font-arabic" style="font-size:19px; font-weight:700; line-height:1.2;">خوش آمدید</span>
+          <span dir="rtl" lang="ur" class="font-arabic" style="font-size:14px; line-height:1.2; margin-top:2px;">دعوتِ نکاح</span>
+          <span style="font-size:11px; letter-spacing:0.15em; text-transform:uppercase; margin-top:4px; font-weight:600;">Tap</span>
+        </button>
+      </div>
+      <div class="seal-hint">मुहर पर टैप करें · Tap seal to open</div>
+    </div>
+  </div>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const openCardBtn = document.getElementById("openCardBtn");
+    const coverOverlay = document.getElementById("coverOverlay");
+    const replayBtn = document.getElementById("replayBtn");
+    const musicToggle = document.getElementById("musicToggle");
+
+    // Soft built-in Web Audio gentle ambient Islamic-inspired melody (works offline & on iPhone Safari/Chrome)
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    let masterGain = null;
+    let melodyTimer = null;
+    let musicPlaying = false;
+    let noteStep = 0;
+
+    const melodySeq = [
+      293.66, 369.99, 440.00, 392.00, 369.99, 311.13, 293.66, null,
+      440.00, 466.16, 587.33, 466.16, 440.00, 392.00, 369.99, 293.66
+    ];
+
+    function playSoftNote(freq, dur = 2.8, vol = 0.05) {
+      if (!audioCtx || !masterGain || !freq) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc2.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 0.5, now);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(850, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      osc.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + dur + 0.05);
+      osc2.stop(now + dur + 0.05);
+    }
+
+    function startBackgroundMusic() {
+      if (!AudioCtx) return;
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.65, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      if (musicPlaying) return;
+      musicPlaying = true;
+      musicToggle.textContent = "Music: On";
+
+      playSoftNote(293.66, 3.2, 0.045);
+      setTimeout(() => { if (musicPlaying) playSoftNote(440.00, 3.0, 0.04); }, 180);
+
+      melodyTimer = setInterval(() => {
+        if (!musicPlaying) return;
+        const freq = melodySeq[noteStep % melodySeq.length];
+        if (freq) playSoftNote(freq, 2.7, 0.042);
+        noteStep++;
+      }, 1050);
+    }
+
+    function stopBackgroundMusic() {
+      musicPlaying = false;
+      clearInterval(melodyTimer);
+      melodyTimer = null;
+      musicToggle.textContent = "Music: Off";
+    }
+
+    function openCard() {
+      if (!stage.classList.contains("opened")) {
+        stage.classList.add("opened");
+      }
+      startBackgroundMusic();
+    }
+
+    openCardBtn.addEventListener("click", (e) => { e.stopPropagation(); openCard(); });
+    coverOverlay.addEventListener("click", openCard);
+    replayBtn.addEventListener("click", () => {
+      stage.classList.remove("opened");
+      void stage.offsetWidth;
+    });
+    musicToggle.addEventListener("click", () => {
+      if (musicPlaying) stopBackgroundMusic();
+      else startBackgroundMusic();
+    });
+
+    const targetTime = new Date("2026-12-23T20:00:00+05:30").getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetTime - Date.now());
+      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.getElementById("calendarBtn").addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Wedding Invitation//Neha & Ashfaque//EN",
+        "BEGIN:VEVENT",
+        "UID:neha-ashfaque-20261223@wedding",
+        "DTSTAMP:20261130T080000Z",
+        "DTSTART:20261223T143000Z",
+        "DTEND:20261223T183000Z",
+        "SUMMARY:Wedding: Neha Parween WITH Ashfaque Akhtar Rahmani",
+        "LOCATION:United Gold Palace, Park Circus, Kolkata (https://share.google/0ZbuBRHJ65s3fXLWR)",
+        "DESCRIPTION:Nikah & Wedding celebration of Neha Parween WITH Ashfaque Akhtar Rahmani. 8:00 PM onwards.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Neha-Ashfaque-Wedding.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const canvas = document.getElementById("petalCanvas");
+    const ctx = canvas.getContext("2d");
+    const PETAL_COUNT = 14;
+    let petals = [];
+
+    function resizeCanvas() {
+      const rect = stage.getBoundingClientRect();
+      canvas.width = rect.width * window.devicePixelRatio;
+      canvas.height = rect.height * window.devicePixelRatio;
+      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    }
+
+    function createPetal(index, startAtTop = false) {
+      const rect = stage.getBoundingClientRect();
+      return {
+        isRed: index % 2 === 0,
+        x: Math.random() * rect.width,
+        y: startAtTop ? -25 - Math.random() * 60 : Math.random() * rect.height,
+        vy: 0.42 + Math.random() * 0.42,
+        swayAmp: 0.35 + Math.random() * 0.45,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.014 + Math.random() * 0.012,
+        size: 10 + Math.random() * 5.5,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.018,
+        tilt: Math.random() * Math.PI,
+        tiltSpeed: 0.02 + Math.random() * 0.02,
+        alpha: 0.8 + Math.random() * 0.16
+      };
+    }
+
+    function drawRealRosePetal(p) {
+      const s = p.size;
+      const scaleY = 0.55 + 0.45 * Math.abs(Math.cos(p.tilt));
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(1, scaleY);
+      ctx.globalAlpha = p.alpha;
+
+      ctx.shadowColor = "rgba(22, 36, 26, 0.18)";
+      ctx.shadowBlur = 5;
+      ctx.shadowOffsetX = 1.5;
+      ctx.shadowOffsetY = 3;
+
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.65);
+      ctx.bezierCurveTo(-s * 0.95, s * 0.35, -s * 0.95, -s * 0.55, -s * 0.18, -s * 0.75);
+      ctx.quadraticCurveTo(0, -s * 0.62, s * 0.18, -s * 0.75);
+      ctx.bezierCurveTo(s * 0.95, -s * 0.55, s * 0.95, s * 0.35, 0, s * 0.65);
+      ctx.closePath();
+
+      const grad = ctx.createRadialGradient(-s * 0.15, -s * 0.15, s * 0.1, 0, 0, s * 0.95);
+      if (p.isRed) {
+        grad.addColorStop(0, "#e34256");
+        grad.addColorStop(0.55, "#b3192c");
+        grad.addColorStop(1, "#6b0917");
+      } else {
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.6, "#f7f1e8");
+        grad.addColorStop(1, "#dfd1c3");
+      }
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = p.isRed ? "rgba(255, 190, 200, 0.28)" : "rgba(182, 162, 146, 0.55)";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.52);
+      ctx.quadraticCurveTo(s * 0.08, 0, 0, -s * 0.48);
+      ctx.strokeStyle = p.isRed ? "rgba(80, 5, 16, 0.28)" : "rgba(195, 178, 162, 0.35)";
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    petals = Array.from({ length: PETAL_COUNT }, (_, i) => createPetal(i, false));
+    function animatePetals() {
+      const rect = stage.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      for (let i = 0; i < petals.length; i++) {
+        const p = petals[i];
+        p.swayPhase += p.swaySpeed;
+        p.x += Math.sin(p.swayPhase) * p.swayAmp;
+        p.y += p.vy;
+        p.rot += p.rotSpeed;
+        p.tilt += p.tiltSpeed;
+        if (p.y > rect.height + 24) petals[i] = createPetal(i, true);
+        drawRealRosePetal(p);
+      }
+      requestAnimationFrame(animatePetals);
+    }
+
+    resizeCanvas();
+    animatePetals();
+    window.addEventListener("resize", resizeCanvas);
+  </script>
+</body>
+</html>
